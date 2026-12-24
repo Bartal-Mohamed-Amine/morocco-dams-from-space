@@ -41,7 +41,7 @@ days = np.array([np.datetime64(r[0]) for r in rows])
 areas = np.array([r[1] for r in rows])
 print(len(rows), 'usable;', 'basin', round(where.sum() * 4e-4, 1), 'km2')
 
-official = pd.read_csv('data/official.csv', parse_dates=['date'])
+official = pd.read_csv('data/official.csv', parse_dates=['date']).query('dam == @dam.name')
 pairs = match(days, areas, [(np.datetime64(d, 'D'), v) for d, v in zip(official['date'], official['volume_mm3'])])
 curve = Curve().fit([p[1] for p in pairs], [p[2] for p in pairs])
 guess, true = honest_errors(pairs)
