@@ -1,0 +1,45 @@
+name: Weekly update
+
+# Every Monday morning: new images, new volumes, new forecast, new page.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [dams/pipeline.py, dams/measure.py, dams/volumes.py, dams/forecast.py, dams/page.py, Dockerfile, requirements.txt, .github/workflows/weekly.yml]
+
+permissions:
+  contents: write
+
+concurrency: results
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the history
+        uses: actions/checkout@v4
+        with:
+          ref: results
+          path: history
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: dams
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - run: docker run --rm -v "$PWD/history/results:/lake" dams
+      - name: Keep the new results
+        working-directory: history
+        run: |
+          sudo chown -R "$USER" .
+          rm -f results/new_images.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan fresh && git add -Af results
+          git commit -qm "Results of $(date +%F)" && git push -f origin fresh:results
