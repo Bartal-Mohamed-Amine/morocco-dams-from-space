@@ -1,0 +1,91 @@
+{
+ "dam": "Hassan II",
+ "days_with_images": 649,
+ "days_used": 312,
+ "first_day": "2017-01-29",
+ "last_day": "2026-12-23",
+ "basin_km2": 8.89,
+ "smallest_km2": 0.0,
+ "largest_km2": 8.8,
+ "curve": {
+  "log_a": 2.8565518118694837,
+  "b": 1.217573051697004
+ },
+ "official_figures_used": 12,
+ "mean_error_mm3": 9.412481404557552,
+ "mean_error_percent": 8.901937293671907,
+ "checks": [
+  {
+   "date": "2025-04-11",
+   "area_km2": 2.59,
+   "official": 61.72,
+   "satellite": 53.8
+  },
+  {
+   "date": "2025-12-22",
+   "area_km2": 2.66,
+   "official": 59.5,
+   "satellite": 55.7
+  },
+  {
+   "date": "2025-12-26",
+   "area_km2": 2.66,
+   "official": 60.6,
+   "satellite": 55.7
+  },
+  {
+   "date": "2026-01-12",
+   "area_km2": 3.47,
+   "official": 75.0,
+   "satellite": 81.6
+  },
+  {
+   "date": "2026-01-16",
+   "area_km2": 3.49,
+   "official": 75.0,
+   "satellite": 82.3
+  },
+  {
+   "date": "2026-01-19",
+   "area_km2": 3.49,
+   "official": 76.0,
+   "satellite": 83.3
+  },
+  {
+   "date": "2026-01-22",
+   "area_km2": 3.48,
+   "official": 77.0,
+   "satellite": 84.3
+  },
+  {
+   "date": "2026-01-29",
+   "area_km2": 4.22,
+   "official": 95.0,
+   "satellite": 103.1
+  },
+  {
+   "date": "2026-01-30",
+   "area_km2": 4.44,
+   "official": 100.0,
+   "satellite": 108.6
+  },
+  {
+   "date": "2026-04-11",
+   "area_km2": 6.7,
+   "official": 182.28,
+   "satellite": 174.6
+  },
+  {
+   "date": "2026-10-19",
+   "area_km2": 7.45,
+   "official": 209.72,
+   "satellite": 187.6
+  },
+  {
+   "date": "2026-10-23",
+   "area_km2": 7.53,
+   "official": 211.3,
+   "satellite": 189.9
+  }
+ ]
+}

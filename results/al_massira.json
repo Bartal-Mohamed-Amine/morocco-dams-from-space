@@ -1,0 +1,97 @@
+{
+ "dam": "Al Massira",
+ "days_with_images": 609,
+ "days_used": 507,
+ "first_day": "2017-01-02",
+ "last_day": "2026-12-23",
+ "basin_km2": 75.31,
+ "smallest_km2": 5.756,
+ "largest_km2": 75.3116,
+ "curve": {
+  "log_a": -0.0977429976980748,
+  "b": 1.6598959590728342
+ },
+ "official_figures_used": 13,
+ "mean_error_mm3": 15.530353376894713,
+ "mean_error_percent": 5.120931130878048,
+ "checks": [
+  {
+   "date": "2025-12-17",
+   "area_km2": 15.01,
+   "official": 73.5,
+   "satellite": 88.1
+  },
+  {
+   "date": "2026-01-12",
+   "area_km2": 26.23,
+   "official": 224.0,
+   "satellite": 192.2
+  },
+  {
+   "date": "2026-01-16",
+   "area_km2": 26.48,
+   "official": 229.0,
+   "satellite": 195.2
+  },
+  {
+   "date": "2026-01-19",
+   "area_km2": 29.47,
+   "official": 250.0,
+   "satellite": 234.8
+  },
+  {
+   "date": "2026-01-22",
+   "area_km2": 32.47,
+   "official": 284.0,
+   "satellite": 277.4
+  },
+  {
+   "date": "2026-04-11",
+   "area_km2": 67.26,
+   "official": 969.57,
+   "satellite": 981.4
+  },
+  {
+   "date": "2026-04-17",
+   "area_km2": 68.34,
+   "official": 1010.3,
+   "satellite": 1007.7
+  },
+  {
+   "date": "2026-05-18",
+   "area_km2": 73.88,
+   "official": 1123.4,
+   "satellite": 1149.3
+  },
+  {
+   "date": "2026-10-01",
+   "area_km2": 69.86,
+   "official": 1055.05,
+   "satellite": 1044.8
+  },
+  {
+   "date": "2026-10-10",
+   "area_km2": 71.17,
+   "official": 1061.0,
+   "satellite": 1079.6
+  },
+  {
+   "date": "2026-10-19",
+   "area_km2": 71.35,
+   "official": 1072.98,
+   "satellite": 1088.0
+  },
+  {
+   "date": "2026-10-23",
+   "area_km2": 71.64,
+   "official": 1079.0,
+   "satellite": 1091.6
+  },
+  {
+   "date": "2026-12-21",
+   "area_km2": 71.84,
+   "official": 1091.1,
+   "satellite": 1094.2
+  }
+ ]
+}

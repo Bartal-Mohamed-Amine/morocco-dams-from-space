@@ -1,0 +1,67 @@
+{
+ "dam": "Dar Khrofa",
+ "days_with_images": 1110,
+ "days_used": 838,
+ "first_day": "2017-01-29",
+ "last_day": "2026-12-23",
+ "basin_km2": 23.23,
+ "smallest_km2": 0.0,
+ "largest_km2": 23.2348,
+ "curve": {
+  "log_a": -0.26276518596122195,
+  "b": 2.0717547514217105
+ },
+ "official_figures_used": 8,
+ "mean_error_mm3": 33.86325809051465,
+ "mean_error_percent": 11.4638230742004,
+ "checks": [
+  {
+   "date": "2025-12-17",
+   "area_km2": 8.06,
+   "official": 61.06,
+   "satellite": 54.5
+  },
+  {
+   "date": "2026-01-12",
+   "area_km2": 11.26,
+   "official": 116.0,
+   "satellite": 117.4
+  },
+  {
+   "date": "2026-01-16",
+   "area_km2": 11.44,
+   "official": 116.0,
+   "satellite": 121.4
+  },
+  {
+   "date": "2026-01-29",
+   "area_km2": 17.24,
+   "official": 238.0,
+   "satellite": 294.3
+  },
+  {
+   "date": "2026-01-30",
+   "area_km2": 17.24,
+   "official": 260.0,
+   "satellite": 294.3
+  },
+  {
+   "date": "2026-04-11",
+   "area_km2": 22.74,
+   "official": 474.75,
+   "satellite": 507.9
+  },
+  {
+   "date": "2026-09-01",
+   "area_km2": 19.8,
+   "official": 434.37,
+   "satellite": 359.1
+  },
+  {
+   "date": "2026-10-01",
+   "area_km2": 19.85,
+   "official": 422.34,
+   "satellite": 364.0
+  }
+ ]
+}

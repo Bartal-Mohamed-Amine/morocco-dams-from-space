@@ -1,0 +1,109 @@
+{
+ "dam": "Mansour Eddahbi",
+ "days_with_images": 1307,
+ "days_used": 1101,
+ "first_day": "2017-01-02",
+ "last_day": "2026-12-23",
+ "basin_km2": 34.48,
+ "smallest_km2": 6.7872,
+ "largest_km2": 34.48,
+ "curve": {
+  "log_a": 2.375222167649346,
+  "b": 0.9151945283977715
+ },
+ "official_figures_used": 15,
+ "mean_error_mm3": 6.048932383208927,
+ "mean_error_percent": 3.2034633159546626,
+ "checks": [
+  {
+   "date": "2025-04-11",
+   "area_km2": 25.57,
+   "official": 181.14,
+   "satellite": 215.2
+  },
+  {
+   "date": "2025-12-17",
+   "area_km2": 20.91,
+   "official": 174.8,
+   "satellite": 173.2
+  },
+  {
+   "date": "2025-12-22",
+   "area_km2": 20.89,
+   "official": 176.0,
+   "satellite": 172.9
+  },
+  {
+   "date": "2025-12-26",
+   "area_km2": 20.65,
+   "official": 175.4,
+   "satellite": 171.1
+  },
+  {
+   "date": "2025-12-31",
+   "area_km2": 19.74,
+   "official": 165.6,
+   "satellite": 164.3
+  },
+  {
+   "date": "2026-01-12",
+   "area_km2": 17.03,
+   "official": 145.0,
+   "satellite": 145.4
+  },
+  {
+   "date": "2026-01-16",
+   "area_km2": 17.09,
+   "official": 143.0,
+   "satellite": 145.8
+  },
+  {
+   "date": "2026-01-19",
+   "area_km2": 17.21,
+   "official": 144.0,
+   "satellite": 146.7
+  },
+  {
+   "date": "2026-01-22",
+   "area_km2": 17.3,
+   "official": 144.0,
+   "satellite": 147.5
+  },
+  {
+   "date": "2026-01-29",
+   "area_km2": 17.62,
+   "official": 150.0,
+   "satellite": 148.9
+  },
+  {
+   "date": "2026-01-30",
+   "area_km2": 17.68,
+   "official": 150.0,
+   "satellite": 149.0
+  },
+  {
+   "date": "2026-04-11",
+   "area_km2": 27.86,
+   "official": 239.83,
+   "satellite": 220.9
+  },
+  {
+   "date": "2026-10-01",
+   "area_km2": 22.78,
+   "official": 188.56,
+   "satellite": 187.9
+  },
+  {
+   "date": "2026-10-19",
+   "area_km2": 25.14,
+   "official": 211.45,
+   "satellite": 203.2
+  },
+  {
+   "date": "2026-10-23",
+   "area_km2": 26.35,
+   "official": 218.6,
+   "satellite": 211.8
+  }
+ ]
+}

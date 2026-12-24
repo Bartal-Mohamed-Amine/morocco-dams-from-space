@@ -1,0 +1,121 @@
+{
+ "dam": "Bin El Ouidane",
+ "days_with_images": 1275,
+ "days_used": 1082,
+ "first_day": "2017-01-02",
+ "last_day": "2026-12-23",
+ "basin_km2": 36.7,
+ "smallest_km2": 6.1232,
+ "largest_km2": 35.412,
+ "curve": {
+  "log_a": 0.5856274152156563,
+  "b": 1.828904993399077
+ },
+ "official_figures_used": 17,
+ "mean_error_mm3": 10.992242473817573,
+ "mean_error_percent": 2.871627187036911,
+ "checks": [
+  {
+   "date": "2025-04-11",
+   "area_km2": 10.74,
+   "official": 141.22,
+   "satellite": 137.3
+  },
+  {
+   "date": "2025-12-17",
+   "area_km2": 11.61,
+   "official": 161.6,
+   "satellite": 157.3
+  },
+  {
+   "date": "2025-12-22",
+   "area_km2": 11.83,
+   "official": 171.2,
+   "satellite": 166.3
+  },
+  {
+   "date": "2025-12-26",
+   "area_km2": 12.49,
+   "official": 179.7,
+   "satellite": 183.6
+  },
+  {
+   "date": "2025-12-31",
+   "area_km2": 13.95,
+   "official": 204.5,
+   "satellite": 224.6
+  },
+  {
+   "date": "2026-01-12",
+   "area_km2": 16.0,
+   "official": 307.0,
+   "satellite": 285.9
+  },
+  {
+   "date": "2026-01-16",
+   "area_km2": 16.79,
+   "official": 319.0,
+   "satellite": 312.3
+  },
+  {
+   "date": "2026-01-19",
+   "area_km2": 17.77,
+   "official": 340.0,
+   "satellite": 346.9
+  },
+  {
+   "date": "2026-01-22",
+   "area_km2": 18.76,
+   "official": 355.0,
+   "satellite": 383.0
+  },
+  {
+   "date": "2026-01-29",
+   "area_km2": 21.25,
+   "official": 476.0,
+   "satellite": 484.8
+  },
+  {
+   "date": "2026-01-30",
+   "area_km2": 21.71,
+   "official": 499.0,
+   "satellite": 503.1
+  },
+  {
+   "date": "2026-04-11",
+   "area_km2": 34.79,
+   "official": 1205.17,
+   "satellite": 1180.4
+  },
+  {
+   "date": "2026-09-01",
+   "area_km2": 32.35,
+   "official": 1055.36,
+   "satellite": 1033.8
+  },
+  {
+   "date": "2026-10-01",
+   "area_km2": 32.02,
+   "official": 1011.91,
+   "satellite": 1018.4
+  },
+  {
+   "date": "2026-10-19",
+   "area_km2": 32.16,
+   "official": 1019.54,
+   "satellite": 1026.0
+  },
+  {
+   "date": "2026-10-23",
+   "area_km2": 32.08,
+   "official": 1025.85,
+   "satellite": 1021.3
+  },
+  {
+   "date": "2026-12-21",
+   "area_km2": 30.88,
+   "official": 960.95,
+   "satellite": 950.9
+  }
+ ]
+}

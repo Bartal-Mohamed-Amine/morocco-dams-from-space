@@ -1,0 +1,55 @@
+{
+ "dam": "Sidi Mohammed Ben Abdellah",
+ "days_with_images": 576,
+ "days_used": 416,
+ "first_day": "2017-01-02",
+ "last_day": "2026-12-23",
+ "basin_km2": 45.85,
+ "smallest_km2": 12.7972,
+ "largest_km2": 45.7472,
+ "curve": {
+  "log_a": 1.2690043240820972,
+  "b": 1.4855474508840918
+ },
+ "official_figures_used": 6,
+ "mean_error_mm3": 62.622862828755636,
+ "mean_error_percent": 7.186412182209785,
+ "checks": [
+  {
+   "date": "2025-12-17",
+   "area_km2": 35.52,
+   "official": 715.4,
+   "satellite": 715.0
+  },
+  {
+   "date": "2026-01-12",
+   "area_km2": 44.23,
+   "official": 967.0,
+   "satellite": 1085.7
+  },
+  {
+   "date": "2026-01-16",
+   "area_km2": 44.26,
+   "official": 969.0,
+   "satellite": 1086.7
+  },
+  {
+   "date": "2026-04-11",
+   "area_km2": 40.22,
+   "official": 920.11,
+   "satellite": 845.6
+  },
+  {
+   "date": "2026-10-19",
+   "area_km2": 32.13,
+   "official": 607.93,
+   "satellite": 642.2
+  },
+  {
+   "date": "2026-10-23",
+   "area_km2": 32.24,
+   "official": 615.03,
+   "satellite": 645.2
+  }
+ ]
+}

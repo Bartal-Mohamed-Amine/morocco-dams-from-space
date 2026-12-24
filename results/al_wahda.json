@@ -1,0 +1,61 @@
+{
+ "dam": "Al Wahda",
+ "days_with_images": 622,
+ "days_used": 516,
+ "first_day": "2017-01-19",
+ "last_day": "2026-12-23",
+ "basin_km2": 120.15,
+ "smallest_km2": 67.8512,
+ "largest_km2": 120.1472,
+ "curve": {
+  "log_a": 1.0317089978418517,
+  "b": 1.469247623515604
+ },
+ "official_figures_used": 7,
+ "mean_error_mm3": 222.3215053100977,
+ "mean_error_percent": 8.557929418235185,
+ "checks": [
+  {
+   "date": "2025-12-17",
+   "area_km2": 72.79,
+   "official": 1482.0,
+   "satellite": 1671.0
+  },
+  {
+   "date": "2026-01-12",
+   "area_km2": 89.1,
+   "official": 2061.0,
+   "satellite": 2053.6
+  },
+  {
+   "date": "2026-01-29",
+   "area_km2": 118.68,
+   "official": 2837.0,
+   "satellite": 3355.3
+  },
+  {
+   "date": "2026-01-30",
+   "area_km2": 118.68,
+   "official": 3039.0,
+   "satellite": 3355.3
+  },
+  {
+   "date": "2026-04-11",
+   "area_km2": 111.45,
+   "official": 2985.85,
+   "satellite": 2827.9
+  },
+  {
+   "date": "2026-09-01",
+   "area_km2": 108.26,
+   "official": 2910.85,
+   "satellite": 2704.5
+  },
+  {
+   "date": "2026-10-01",
+   "area_km2": 106.4,
+   "official": 2805.09,
+   "satellite": 2644.2
+  }
+ ]
+}

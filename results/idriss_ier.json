@@ -1,0 +1,85 @@
+{
+ "dam": "Idriss Ier",
+ "days_with_images": 590,
+ "days_used": 522,
+ "first_day": "2017-01-29",
+ "last_day": "2026-12-23",
+ "basin_km2": 56.49,
+ "smallest_km2": 17.7732,
+ "largest_km2": 55.938,
+ "curve": {
+  "log_a": 0.8261396979491364,
+  "b": 1.5180927750247333
+ },
+ "official_figures_used": 11,
+ "mean_error_mm3": 12.887794960542527,
+ "mean_error_percent": 2.209423193563424,
+ "checks": [
+  {
+   "date": "2025-04-11",
+   "area_km2": 30.61,
+   "official": 413.61,
+   "satellite": 410.4
+  },
+  {
+   "date": "2025-12-17",
+   "area_km2": 30.01,
+   "official": 385.8,
+   "satellite": 408.2
+  },
+  {
+   "date": "2026-01-12",
+   "area_km2": 33.96,
+   "official": 509.0,
+   "satellite": 475.0
+  },
+  {
+   "date": "2026-01-29",
+   "area_km2": 43.39,
+   "official": 666.0,
+   "satellite": 702.0
+  },
+  {
+   "date": "2026-01-30",
+   "area_km2": 43.39,
+   "official": 708.0,
+   "satellite": 702.0
+  },
+  {
+   "date": "2026-04-11",
+   "area_km2": 54.89,
+   "official": 1005.91,
+   "satellite": 996.6
+  },
+  {
+   "date": "2026-09-01",
+   "area_km2": 48.09,
+   "official": 824.39,
+   "satellite": 816.1
+  },
+  {
+   "date": "2026-10-01",
+   "area_km2": 47.53,
+   "official": 809.7,
+   "satellite": 801.8
+  },
+  {
+   "date": "2026-10-19",
+   "area_km2": 47.61,
+   "official": 804.34,
+   "satellite": 804.8
+  },
+  {
+   "date": "2026-10-23",
+   "area_km2": 47.59,
+   "official": 805.8,
+   "satellite": 804.2
+  },
+  {
+   "date": "2026-12-21",
+   "area_km2": 46.82,
+   "official": 773.51,
+   "satellite": 786.1
+  }
+ ]
+}

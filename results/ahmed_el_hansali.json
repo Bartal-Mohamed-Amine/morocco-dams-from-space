@@ -1,0 +1,73 @@
+{
+ "dam": "Ahmed El Hansali",
+ "days_with_images": 1209,
+ "days_used": 391,
+ "first_day": "2017-01-29",
+ "last_day": "2026-12-18",
+ "basin_km2": 23.65,
+ "smallest_km2": 1.4048,
+ "largest_km2": 23.6484,
+ "curve": {
+  "log_a": 1.992352245569912,
+  "b": 1.4146813975571835
+ },
+ "official_figures_used": 9,
+ "mean_error_mm3": 48.48752406475734,
+ "mean_error_percent": 16.009247851268174,
+ "checks": [
+  {
+   "date": "2025-04-11",
+   "area_km2": 6.41,
+   "official": 121.45,
+   "satellite": 84.9
+  },
+  {
+   "date": "2025-12-17",
+   "area_km2": 6.94,
+   "official": 94.4,
+   "satellite": 130.9
+  },
+  {
+   "date": "2026-01-12",
+   "area_km2": 13.11,
+   "official": 278.0,
+   "satellite": 279.6
+  },
+  {
+   "date": "2026-01-29",
+   "area_km2": 19.51,
+   "official": 424.0,
+   "satellite": 518.8
+  },
+  {
+   "date": "2026-01-30",
+   "area_km2": 19.51,
+   "official": 436.0,
+   "satellite": 518.8
+  },
+  {
+   "date": "2026-04-11",
+   "area_km2": 21.28,
+   "official": 581.52,
+   "satellite": 548.9
+  },
+  {
+   "date": "2026-10-01",
+   "area_km2": 19.0,
+   "official": 541.94,
+   "satellite": 461.9
+  },
+  {
+   "date": "2026-10-19",
+   "area_km2": 20.33,
+   "official": 545.86,
+   "satellite": 508.5
+  },
+  {
+   "date": "2026-10-23",
+   "area_km2": 20.5,
+   "official": 548.64,
+   "satellite": 514.4
+  }
+ ]
+}
