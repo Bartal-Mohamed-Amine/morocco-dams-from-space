@@ -25,11 +25,38 @@ def basin(masks):
     return largest(np.sum(masks, axis=0) >= 2)
 
 
-def area(mask, hidden, where, most_hidden=0.02):
-    """Lake area in km2, or None when clouds hide too much of the basin."""
-    if hidden[where].mean() > most_hidden:
+def order(masks, hidden, where):
+    """How often each pixel is wet when it can be seen: 1 at the bottom, near 0 at the top.
+
+    A lake fills like a bathtub, so this ranks the pixels from the lowest to the highest.
+    """
+    visible = np.sum(~hidden & where, axis=0)
+    wet = np.sum(masks & ~hidden & where, axis=0)
+    return np.divide(wet, visible, out=np.zeros(where.shape), where=visible > 0)
+
+
+def fill(rank, mask, hidden, where, least_visible=0.3, least_agreement=0.9):
+    """Lake area in km2, even when clouds or glare hide a part of it.
+
+    Tries every water level and keeps the one that agrees best with the pixels in view.
+    Returns None when too little is visible, or when no level explains the image.
+    """
+    view = where & ~hidden
+    if view.sum() < least_visible * where.sum():
         return None
-    return float((mask & where).sum() * PIXEL ** 2 / 1e6)
+    ranks, wet = rank[view], mask[view]
+    from_low = np.argsort(-ranks, kind='stable')
+    ranks, wet = ranks[from_low], wet[from_low]
+    # Right if wet below the level, or dry above it, for a level after each pixel
+    right = np.concatenate([[0], np.cumsum(wet)]) + (~wet).sum() - np.concatenate([[0], np.cumsum(~wet)])
+    # A level cannot pass between two pixels of the same rank
+    allowed = np.concatenate([[True], ranks[1:] != ranks[:-1], [True]])
+    best = int(np.argmax(np.where(allowed, right, -1)))
+    if right[best] < least_agreement * len(wet):
+        return None
+    if best == 0:
+        return 0.0
+    return float((where & (rank >= ranks[best - 1])).sum() * PIXEL ** 2 / 1e6)
 
 
 class Curve:

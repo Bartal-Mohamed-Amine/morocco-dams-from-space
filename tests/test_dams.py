@@ -5,7 +5,7 @@ from rasterio.transform import from_origin
 from rasterio.warp import transform
 
 from dams.scenes import AL_MASSIRA, PIXEL, read
-from dams.water import Curve, area, basin, honest_errors, largest, match, water
+from dams.water import Curve, basin, fill, honest_errors, largest, match, order, water
 
 
 def scene(folder, radius, cloud=False, baseline='05.11', applied=True):
@@ -25,19 +25,50 @@ def scene(folder, radius, cloud=False, baseline='05.11', applied=True):
     return {'assets': assets, 'properties': {'s2:processing_baseline': baseline, 'earthsearch:boa_offset_applied': applied}}
 
 
-def lake_area(item):
-    green, infrared, hidden = read(item, AL_MASSIRA)
-    mask = water(green, infrared) & ~hidden
-    return area(mask, hidden, largest(water(green, infrared)))
-
-
 @pytest.mark.parametrize('applied', [True, False])
 def test_a_lake_of_known_size(tmp_path, applied):
-    assert lake_area(scene(tmp_path, 3000, applied=applied)) == pytest.approx(np.pi * 9, rel=.01)
+    green, infrared, hidden = read(scene(tmp_path, 3000, applied=applied), AL_MASSIRA)
+    assert not hidden.any()
+    assert largest(water(green, infrared)).sum() * PIXEL ** 2 / 1e6 == pytest.approx(np.pi * 9, rel=.01)
 
 
-def test_a_cloudy_lake_is_refused(tmp_path):
-    assert lake_area(scene(tmp_path, 3000, cloud=True)) is None
+def test_clouds_are_marked_as_hidden(tmp_path):
+    _, _, hidden = read(scene(tmp_path, 3000, cloud=True), AL_MASSIRA)
+    assert hidden.sum() * PIXEL ** 2 / 1e6 == pytest.approx(np.pi * 9, rel=.01)
+
+
+@pytest.fixture
+def bathtub():
+    """Round lakes from small to large, all seen perfectly."""
+    y, x = np.mgrid[:200, :200]
+    far = np.hypot(x - 100, y - 100)
+    masks = np.array([far < r for r in range(20, 91, 5)])
+    none = np.zeros_like(masks)
+    where = basin(masks)
+    return far, where, order(masks, none, where)
+
+
+def test_half_a_lake_is_enough(bathtub):
+    far, where, rank = bathtub
+    clouds = np.zeros((200, 200), bool)
+    clouds[:, :100] = True
+    size = fill(rank, (far < 60) & ~clouds, clouds, where)
+    assert size == pytest.approx((far < 60).sum() * PIXEL ** 2 / 1e6, rel=.01)
+
+
+def test_glare_in_the_middle_does_not_shrink_the_lake(bathtub):
+    far, where, rank = bathtub
+    seen = far < 60
+    seen[95:115, 95:115] = False
+    assert fill(rank, seen, np.zeros((200, 200), bool), where) == pytest.approx((far < 60).sum() * PIXEL ** 2 / 1e6, rel=.01)
+
+
+def test_images_that_make_no_sense_are_refused(bathtub):
+    far, where, rank = bathtub
+    nothing, all_hidden = np.zeros((200, 200), bool), np.ones((200, 200), bool)
+    assert fill(rank, nothing, all_hidden, where) is None
+    noise = np.random.default_rng(0).random((200, 200)) < .5
+    assert fill(rank, noise, nothing, where) is None
 
 
 def test_ponds_are_not_the_lake():
