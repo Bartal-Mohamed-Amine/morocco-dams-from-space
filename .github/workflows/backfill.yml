@@ -4,7 +4,7 @@ name: Backfill
 on:
   push:
     branches: [main]
-    paths: [backfill.py, dams/scenes.py, dams/water.py, dams/places.py, .github/workflows/backfill.yml]
+    paths: [backfill.py, dams/scenes.py, dams/water.py, dams/places.py, dams/rain.py, .github/workflows/backfill.yml]
   workflow_dispatch:
 
 permissions:
@@ -44,6 +44,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas requests
+      - run: |
+          mkdir -p results
+          python -c "from datetime import date; from dams.places import DAMS; from dams.rain import rain; rain(DAMS, '2016-01-01', str(date.today())).to_csv('results/rain.csv', index=False)"
       - uses: actions/download-artifact@v4
         with:
           path: results
