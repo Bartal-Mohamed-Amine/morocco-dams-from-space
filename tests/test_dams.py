@@ -4,8 +4,11 @@ import rasterio
 from rasterio.transform import from_origin
 from rasterio.warp import transform
 
-from dams.scenes import AL_MASSIRA, PIXEL, read
-from dams.water import Curve, basin, fill, honest_errors, largest, match, order, water
+from dams.places import BY_NAME, DAMS
+from dams.scenes import PIXEL, read, slim
+from dams.water import Curve, Looks, basin, fill, honest_errors, largest, match, steady, survey, water
+
+AL_MASSIRA = BY_NAME['Al Massira']
 
 
 def scene(folder, radius, cloud=False, baseline='05.11', applied=True):
@@ -22,18 +25,18 @@ def scene(folder, radius, cloud=False, baseline='05.11', applied=True):
         with rasterio.open(path, 'w', driver='GTiff', width=size, height=size, count=1, dtype='uint16', crs='EPSG:32629', transform=from_origin(*origin, 20, 20)) as f:
             f.write(values.astype('uint16'), 1)
         assets[name] = {'href': str(path)}
-    return {'assets': assets, 'properties': {'s2:processing_baseline': baseline, 'earthsearch:boa_offset_applied': applied}}
+    return slim({'id': 'fake', 'assets': assets, 'properties': {'datetime': '2026-05-01T11:00:00Z', 's2:processing_baseline': baseline, 'earthsearch:boa_offset_applied': applied}})
 
 
 @pytest.mark.parametrize('applied', [True, False])
 def test_a_lake_of_known_size(tmp_path, applied):
-    green, infrared, hidden = read(scene(tmp_path, 3000, applied=applied), AL_MASSIRA)
+    green, infrared, hidden = read([scene(tmp_path, 3000, applied=applied)], AL_MASSIRA)
     assert not hidden.any()
     assert largest(water(green, infrared)).sum() * PIXEL ** 2 / 1e6 == pytest.approx(np.pi * 9, rel=.01)
 
 
 def test_clouds_are_marked_as_hidden(tmp_path):
-    _, _, hidden = read(scene(tmp_path, 3000, cloud=True), AL_MASSIRA)
+    _, _, hidden = read([scene(tmp_path, 3000, cloud=True)], AL_MASSIRA)
     assert hidden.sum() * PIXEL ** 2 / 1e6 == pytest.approx(np.pi * 9, rel=.01)
 
 
@@ -42,10 +45,15 @@ def bathtub():
     """Round lakes from small to large, all seen perfectly."""
     y, x = np.mgrid[:200, :200]
     far = np.hypot(x - 100, y - 100)
-    masks = np.array([far < r for r in range(20, 91, 5)])
-    none = np.zeros_like(masks)
-    where = basin(masks)
-    return far, where, order(masks, none, where)
+    looks, clear = Looks(far.shape), np.zeros(far.shape, bool)
+    sizes = np.repeat([*range(20, 91, 5), *range(90, 19, -5)], 4)
+    days = [str(np.datetime64('2026-01-01') + np.timedelta64(5 * i, 'D')) for i in range(len(sizes))]
+    for day, size in zip(days, sizes):
+        looks.add(day, far < size, clear)
+    where, rank, areas = survey(looks)
+    for day, size in list(zip(days, sizes))[3:-3]:
+        assert areas[day] == pytest.approx((far < size).sum() * PIXEL ** 2 / 1e6)
+    return far, where, rank
 
 
 def test_half_a_lake_is_enough(bathtub):
@@ -71,10 +79,21 @@ def test_images_that_make_no_sense_are_refused(bathtub):
     assert fill(rank, noise, nothing, where) is None
 
 
-def test_a_lake_that_looks_empty_is_refused(bathtub):
-    far, where, rank = bathtub
-    dry = np.zeros((200, 200), bool)
-    assert fill(rank, dry, dry, where) is None
+def test_a_lake_misread_as_empty_is_refused_but_a_real_drought_is_kept():
+    days = np.datetime64('2026-01-01') + np.arange(0, 200, 5).astype('timedelta64[D]')
+    misread = np.full(40, 60.0)
+    misread[20:24] = 1
+    assert (~steady(days, misread)).nonzero()[0].tolist() == [20, 21, 22, 23]
+    assert steady(days, np.where(np.arange(40) < 20, 60.0, 5.0)).all()
+
+
+def test_a_flood_seen_only_today_is_believed():
+    days = np.datetime64('2026-01-01') + np.arange(0, 100, 5).astype('timedelta64[D]')
+    areas = np.full(20, 20.0)
+    areas[-1] = 60
+    assert steady(days, areas).all()
+    areas[-1] = 5
+    assert not steady(days, areas)[-1]
 
 
 def test_ponds_are_not_the_lake():
@@ -87,7 +106,10 @@ def test_one_bad_image_does_not_stretch_the_basin():
     good = np.zeros((30, 30), bool)
     good[5:15, 5:15] = True
     bad = np.ones((30, 30), bool)
-    assert basin([good, good, bad]).sum() == 100
+    looks = Looks(good.shape)
+    for day, wet in enumerate([good, good, bad]):
+        looks.add(day, wet, np.zeros(good.shape, bool))
+    assert basin(looks).sum() == 100
 
 
 def test_curve_and_errors_on_a_known_valley():
