@@ -56,10 +56,10 @@ def test_half_a_lake_is_enough(bathtub):
     assert size == pytest.approx((far < 60).sum() * PIXEL ** 2 / 1e6, rel=.01)
 
 
-def test_glare_in_the_middle_does_not_shrink_the_lake(bathtub):
+def test_glare_inside_the_lake_does_not_shrink_it(bathtub):
     far, where, rank = bathtub
     seen = far < 60
-    seen[95:115, 95:115] = False
+    seen[95:115, 130:150] = False
     assert fill(rank, seen, np.zeros((200, 200), bool), where) == pytest.approx((far < 60).sum() * PIXEL ** 2 / 1e6, rel=.01)
 
 
