@@ -14,7 +14,7 @@ import pandas as pd
 
 from dams.places import DAMS
 from dams.scenes import PIXEL, read, search
-from dams.water import Curve, Looks, honest_errors, match, survey, water
+from dams.water import Curve, Looks, believable, honest_errors, match, survey, water
 
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -43,11 +43,13 @@ with ThreadPoolExecutor(12) as pool:
         for seen in filter(None, pool.map(look, scenes[i:i + 48])):
             looks = looks or Looks(seen[1].shape)
             looks.add(*seen)
-where, rank, found = survey(looks)
+where, rank, every = survey(looks)
+found = believable(every)
 days, areas = np.array(list(found), 'datetime64[D]'), np.array(list(found.values()))
 
 np.savez_compressed(out / f'{dam.key}.npz', rings=np.where(where, np.ceil(rank * 65535), 0).astype('uint16'))
-pd.DataFrame({'dam': dam.name, 'date': days, 'area_km2': areas.round(3)}).to_csv(out / f'{dam.key}.csv', index=False)
+# Every area is kept: tomorrow's images can confirm one that looks strange today
+pd.DataFrame({'dam': dam.name, 'date': list(every), 'area_km2': np.round(list(every.values()), 3)}).to_csv(out / f'{dam.key}.csv', index=False)
 
 official = pd.read_csv('data/official.csv', parse_dates=['date']).query('dam == @dam.name').sort_values('date')
 pairs = match(days, areas, [(np.datetime64(d, 'D'), v) for d, v in zip(official['date'], official['volume_mm3'])])

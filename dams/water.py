@@ -82,18 +82,19 @@ def steady(days, areas, around=9, most_days=90, drop=0.6, jump=1.6, both_sides=F
 
 
 def survey(looks):
-    """The lake's rings, and its area on every day that can be trusted."""
+    """The lake's rings, and its area on every day that a water level can explain."""
     where = basin(looks)
     rank = order(looks, where)
     # Images that no water level can explain, or that contradict their neighbours, are dropped, then the ranking is made again
     areas = believable({day: fill(rank, wet, hidden, where) for day, wet, hidden in looks})
     rank = order(looks, where, areas)
-    return where, rank, believable({day: fill(rank, wet, hidden, where) for day, wet, hidden in looks if day in areas})
+    areas = {day: fill(rank, wet, hidden, where) for day, wet, hidden in looks}
+    return where, rank, {day: area for day, area in areas.items() if area is not None}
 
 
 def believable(areas):
     """First drop the runs of absurd areas, then the smaller spikes that they were hiding."""
-    areas = {day: area for day, area in areas.items() if area is not None}
+    areas = {day: area for day, area in areas.items() if area is not None}  # in order of time
     for rule in ({}, {'around': 5, 'drop': .85, 'jump': 1.15, 'both_sides': True}):
         areas = {day: areas[day] for day, ok in zip(areas, steady(list(areas), list(areas.values()), **rule)) if ok}
     return areas
