@@ -65,3 +65,12 @@ def test_curve_and_errors_on_a_known_valley():
 
 def test_no_pair_when_the_image_is_too_old():
     assert match(np.array(['2026-01-01'], 'datetime64[D]'), np.array([5.0]), [(np.datetime64('2026-01-09'), 1)]) == []
+
+
+def test_official_volumes_are_plausible():
+    import pandas as pd
+    table = pd.read_csv('data/official.csv', parse_dates=['date'])
+    assert not table.duplicated(['date', 'dam']).any()
+    assert table['volume_mm3'].between(50, 3600).all()
+    assert (table.groupby('dam').size() >= 14).all() and table['dam'].nunique() == 10
+    assert len(table.query('dam == @AL_MASSIRA.name')) == 20

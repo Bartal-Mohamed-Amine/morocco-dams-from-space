@@ -1,20 +1,161 @@
-date,volume_mm3,source
-2025-04-11,113.7,le360 (4.29% of 2649.54)
-2025-12-17,73.5,le360
-2025-12-22,90.8,le360
-2025-12-26,96.3,le360
-2025-12-31,138.6,le360
-2026-01-12,224,le360
-2026-01-16,229,le360
-2026-01-19,250,le360
-2026-01-22,284,le360
-2026-01-29,373,le360
-2026-01-30,384,le360
-2026-04-11,969.57,le360
-2026-04-17,1010.3,Maroc Diplomatique
-2026-05-18,1123.4,Le Matin (42.4% of 2649.54)
-2026-09-01,1065.4,le360 (40.21% of 2649.54)
-2026-10-01,1055.05,le360
-2026-10-10,1061,le360
-2026-10-23,1078.9,le360 (40.72% of 2649.54)
-2026-12-21,1091.1,Le Matin (41.18% of 2649.54)
+date,dam,volume_mm3,source
+2025-04-11,Ahmed El Hansali,121.45,le360 (rate x capacity)
+2025-12-17,Ahmed El Hansali,94.4,le360
+2025-12-22,Ahmed El Hansali,105.5,le360
+2025-12-26,Ahmed El Hansali,132.6,le360
+2025-12-31,Ahmed El Hansali,180.5,le360
+2026-01-12,Ahmed El Hansali,278,le360
+2026-01-16,Ahmed El Hansali,287,le360
+2026-01-19,Ahmed El Hansali,315,le360
+2026-01-22,Ahmed El Hansali,328,le360
+2026-01-29,Ahmed El Hansali,424,le360
+2026-01-30,Ahmed El Hansali,436,le360
+2026-04-11,Ahmed El Hansali,581.52,le360
+2026-09-01,Ahmed El Hansali,555.63,le360
+2026-10-01,Ahmed El Hansali,541.94,le360
+2026-10-19,Ahmed El Hansali,545.86,le360
+2026-10-23,Ahmed El Hansali,548.64,le360
+2025-04-11,Al Massira,113.67,le360 (rate x capacity)
+2025-12-17,Al Massira,73.5,le360
+2025-12-22,Al Massira,90.8,le360
+2025-12-26,Al Massira,96.3,le360
+2025-12-31,Al Massira,138.6,le360
+2026-01-12,Al Massira,224,le360
+2026-01-16,Al Massira,229,le360
+2026-01-19,Al Massira,250,le360
+2026-01-22,Al Massira,284,le360
+2026-01-29,Al Massira,373,le360
+2026-01-30,Al Massira,384,le360
+2026-04-11,Al Massira,969.57,le360
+2026-04-17,Al Massira,1010.3,Maroc Diplomatique
+2026-05-18,Al Massira,1123.4,Le Matin (rate x capacity)
+2026-09-01,Al Massira,1065.48,le360
+2026-10-01,Al Massira,1055.05,le360
+2026-10-10,Al Massira,1061,le360
+2026-10-19,Al Massira,1072.98,le360
+2026-10-23,Al Massira,1079,le360
+2026-12-21,Al Massira,1091.1,Le Matin (rate x capacity)
+2025-04-11,Al Wahda,2048.79,le360 (rate x capacity)
+2025-12-17,Al Wahda,1482,le360
+2025-12-22,Al Wahda,1512.2,le360
+2025-12-26,Al Wahda,1617.9,le360
+2025-12-31,Al Wahda,1785.6,le360
+2026-01-12,Al Wahda,2061,le360
+2026-01-16,Al Wahda,2090,le360
+2026-01-19,Al Wahda,2133,le360
+2026-01-22,Al Wahda,2166,le360
+2026-01-29,Al Wahda,2837,le360
+2026-01-30,Al Wahda,3039,le360
+2026-04-11,Al Wahda,2985.85,le360
+2026-09-01,Al Wahda,2910.85,le360
+2026-10-01,Al Wahda,2805.09,le360
+2025-04-11,Bin El Ouidane,141.22,le360 (rate x capacity)
+2025-12-17,Bin El Ouidane,161.6,le360
+2025-12-22,Bin El Ouidane,171.2,le360
+2025-12-26,Bin El Ouidane,179.7,le360
+2025-12-31,Bin El Ouidane,204.5,le360
+2026-01-12,Bin El Ouidane,307,le360
+2026-01-16,Bin El Ouidane,319,le360
+2026-01-19,Bin El Ouidane,340,le360
+2026-01-22,Bin El Ouidane,355,le360
+2026-01-29,Bin El Ouidane,476,le360
+2026-01-30,Bin El Ouidane,499,le360
+2026-04-11,Bin El Ouidane,1205.17,le360
+2026-09-01,Bin El Ouidane,1055.36,le360
+2026-10-01,Bin El Ouidane,1011.91,le360
+2026-10-19,Bin El Ouidane,1019.54,le360
+2026-10-23,Bin El Ouidane,1025.85,le360
+2026-12-21,Bin El Ouidane,960.95,Le Matin
+2025-04-11,Dar Khrofa,114.7,le360 (rate x capacity)
+2025-12-17,Dar Khrofa,61.06,le360
+2025-12-22,Dar Khrofa,69.3,le360
+2025-12-26,Dar Khrofa,83.9,le360
+2025-12-31,Dar Khrofa,97.5,le360
+2026-01-12,Dar Khrofa,116,le360
+2026-01-16,Dar Khrofa,116,le360
+2026-01-19,Dar Khrofa,127,le360
+2026-01-22,Dar Khrofa,132,le360
+2026-01-29,Dar Khrofa,238,le360
+2026-01-30,Dar Khrofa,260,le360
+2026-04-11,Dar Khrofa,474.75,le360
+2026-09-01,Dar Khrofa,434.37,le360
+2026-10-01,Dar Khrofa,422.34,le360
+2025-04-11,Hassan II,61.72,le360 (rate x capacity)
+2025-12-17,Hassan II,58.8,le360
+2025-12-22,Hassan II,59.5,le360
+2025-12-26,Hassan II,60.6,le360
+2025-12-31,Hassan II,61.4,le360
+2026-01-12,Hassan II,75,le360
+2026-01-16,Hassan II,75,le360
+2026-01-19,Hassan II,76,le360
+2026-01-22,Hassan II,77,le360
+2026-01-29,Hassan II,95,le360
+2026-01-30,Hassan II,100,le360
+2026-04-11,Hassan II,182.28,le360
+2026-09-01,Hassan II,198.48,le360
+2026-10-01,Hassan II,199.63,le360
+2026-10-19,Hassan II,209.72,le360
+2026-10-23,Hassan II,211.3,le360
+2025-04-11,Idriss Ier,413.61,le360 (rate x capacity)
+2025-12-17,Idriss Ier,385.8,le360
+2025-12-22,Idriss Ier,393.1,le360
+2025-12-26,Idriss Ier,424.8,le360
+2025-12-31,Idriss Ier,447.7,le360
+2026-01-12,Idriss Ier,509,le360
+2026-01-16,Idriss Ier,517,le360
+2026-01-19,Idriss Ier,528,le360
+2026-01-22,Idriss Ier,550,le360
+2026-01-29,Idriss Ier,666,le360
+2026-01-30,Idriss Ier,708,le360
+2026-04-11,Idriss Ier,1005.91,le360
+2026-09-01,Idriss Ier,824.39,le360
+2026-10-01,Idriss Ier,809.7,le360
+2026-10-19,Idriss Ier,804.34,le360
+2026-10-23,Idriss Ier,805.8,le360
+2026-12-21,Idriss Ier,773.51,Le Matin
+2025-04-11,Mansour Eddahbi,181.14,le360 (rate x capacity)
+2025-12-17,Mansour Eddahbi,174.8,le360
+2025-12-22,Mansour Eddahbi,176,le360
+2025-12-26,Mansour Eddahbi,175.4,le360
+2025-12-31,Mansour Eddahbi,165.6,le360
+2026-01-12,Mansour Eddahbi,145,le360
+2026-01-16,Mansour Eddahbi,143,le360
+2026-01-19,Mansour Eddahbi,144,le360
+2026-01-22,Mansour Eddahbi,144,le360
+2026-01-29,Mansour Eddahbi,150,le360
+2026-01-30,Mansour Eddahbi,150,le360
+2026-04-11,Mansour Eddahbi,239.83,le360
+2026-09-01,Mansour Eddahbi,171.25,le360
+2026-10-01,Mansour Eddahbi,188.56,le360
+2026-10-19,Mansour Eddahbi,211.45,le360
+2026-10-23,Mansour Eddahbi,218.6,le360
+2025-04-11,Oued El Makhazine,672.85,le360 (rate x capacity)
+2025-12-17,Oued El Makhazine,496.7,le360
+2025-12-22,Oued El Makhazine,514.7,le360
+2025-12-26,Oued El Makhazine,560.4,le360
+2025-12-31,Oued El Makhazine,611.6,le360
+2026-01-12,Oued El Makhazine,672,le360
+2026-01-16,Oued El Makhazine,672,le360
+2026-01-19,Oued El Makhazine,672,le360
+2026-01-22,Oued El Makhazine,672,le360
+2026-01-29,Oued El Makhazine,672,le360
+2026-01-30,Oued El Makhazine,672,le360
+2026-04-11,Oued El Makhazine,626.14,le360
+2026-09-01,Oued El Makhazine,505.12,le360
+2026-10-01,Oued El Makhazine,470.99,le360
+2025-04-11,Sidi Mohammed Ben Abdellah,605.34,le360 (rate x capacity)
+2025-12-17,Sidi Mohammed Ben Abdellah,715.4,le360
+2025-12-22,Sidi Mohammed Ben Abdellah,777.5,le360
+2025-12-26,Sidi Mohammed Ben Abdellah,847,le360
+2025-12-31,Sidi Mohammed Ben Abdellah,916.5,le360
+2026-01-12,Sidi Mohammed Ben Abdellah,967,le360
+2026-01-16,Sidi Mohammed Ben Abdellah,969,le360
+2026-01-19,Sidi Mohammed Ben Abdellah,971,le360
+2026-01-22,Sidi Mohammed Ben Abdellah,969,le360
+2026-01-29,Sidi Mohammed Ben Abdellah,958,le360
+2026-01-30,Sidi Mohammed Ben Abdellah,953,le360
+2026-04-11,Sidi Mohammed Ben Abdellah,920.11,le360
+2026-09-01,Sidi Mohammed Ben Abdellah,645.72,le360
+2026-10-01,Sidi Mohammed Ben Abdellah,611.98,le360
+2026-10-19,Sidi Mohammed Ben Abdellah,607.93,le360
+2026-10-23,Sidi Mohammed Ben Abdellah,615.03,le360
