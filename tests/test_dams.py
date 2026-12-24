@@ -5,7 +5,7 @@ from rasterio.transform import from_origin
 from rasterio.warp import transform
 
 from dams.places import BY_NAME, DAMS
-from dams.scenes import PIXEL, read, slim
+from dams.scenes import PIXEL, read, shift, slim
 from dams.water import Curve, Looks, basin, fill, honest_errors, largest, match, steady, survey, water
 
 AL_MASSIRA = BY_NAME['Al Massira']
@@ -133,3 +133,24 @@ def test_official_volumes_are_plausible():
     assert table['volume_mm3'].between(50, 3600).all()
     assert (table.groupby('dam').size() >= 14).all() and table['dam'].nunique() == 10
     assert len(table.query('dam == @AL_MASSIRA.name')) == 20
+
+
+def test_the_shift_is_read_from_the_image():
+    land, lake = np.full(1000, 2800.0), np.full(50, 90.0)
+    assert shift(np.concatenate([land, lake])) == 0
+    assert shift(np.concatenate([land, lake]) + 1000) == 1000
+
+
+def test_snow_and_shadows_are_not_the_lake():
+    looks = Looks((60, 60))
+    lake, shadow = np.zeros((60, 60), bool), np.zeros((60, 60), bool)
+    lake[5:15, 5:15] = shadow[25:55, 25:55] = True
+    for day in range(40):
+        looks.add(day, lake | (shadow & (day < 4)), np.zeros((60, 60), bool))
+    assert (basin(looks) == lake).all()
+
+
+def test_area_between_two_images():
+    days = np.array(['2026-01-01', '2026-01-11', '2026-02-20'], 'datetime64[D]')
+    pairs = match(days, np.array([10.0, 20.0, 60.0]), [(np.datetime64('2026-01-06'), 1), (np.datetime64('2026-01-30'), 2)])
+    assert [p[1] for p in pairs] == [15]
