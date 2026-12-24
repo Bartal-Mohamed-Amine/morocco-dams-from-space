@@ -46,8 +46,12 @@ with ThreadPoolExecutor(12) as pool:
 where, rank, found = survey(looks)
 days, areas = np.array(list(found), 'datetime64[D]'), np.array(list(found.values()))
 
+np.savez_compressed(out / f'{dam.key}.npz', rings=np.where(where, np.ceil(rank * 65535), 0).astype('uint16'))
+pd.DataFrame({'dam': dam.name, 'date': days, 'area_km2': areas.round(3)}).to_csv(out / f'{dam.key}.csv', index=False)
+
 official = pd.read_csv('data/official.csv', parse_dates=['date']).query('dam == @dam.name').sort_values('date')
 pairs = match(days, areas, [(np.datetime64(d, 'D'), v) for d, v in zip(official['date'], official['volume_mm3'])])
+pairs = [p for p in pairs if p[1] > 0]
 curve = Curve().fit([p[1] for p in pairs], [p[2] for p in pairs])
 guess, true = honest_errors(pairs)
 report = {
@@ -58,8 +62,6 @@ report = {
     'checks': [{'date': str(p[0]), 'area_km2': round(p[1], 2), 'official': p[2], 'satellite': round(float(g), 1)} for p, g in zip(pairs, guess)],
 }
 (out / f'{dam.key}.json').write_text(json.dumps(report, indent=1))
-np.savez_compressed(out / f'{dam.key}.npz', rings=np.where(where, np.ceil(rank * 65535), 0).astype('uint16'))
-pd.DataFrame({'dam': dam.name, 'date': days, 'area_km2': areas.round(3)}).to_csv(out / f'{dam.key}.csv', index=False)
 print(json.dumps({k: v for k, v in report.items() if k != 'checks'}, indent=1))
 
 figure, (left, right) = plt.subplots(1, 2, figsize=(14, 4.5), gridspec_kw={'width_ratios': [1, 2]})

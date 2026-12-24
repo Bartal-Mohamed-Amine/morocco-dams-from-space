@@ -33,12 +33,14 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python backfill.py ${{ matrix.dam }} 2017-01-01
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: ${{ matrix.dam }}
           path: results
 
   publish:
     needs: measure
+    if: ${{ !cancelled() }}  # nine lakes are better than none
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
