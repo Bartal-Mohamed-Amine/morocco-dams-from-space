@@ -2,7 +2,7 @@ name: One dam
 
 on:
   push:
-    branches: [main]
+    branches: [scout]
   workflow_dispatch:
 
 permissions:
@@ -25,10 +25,10 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
-      - run: python one_dam.py
+      - run: python scout.py
       - name: Keep the results on their own branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan results-only && git rm -rfq --cached . && git add -f results
-          git commit -qm "Results of ${GITHUB_SHA::7}" && git push -f origin results-only:results
+          git commit -qm "Results of ${GITHUB_SHA::7}" && git push -f origin results-only:scout-results
