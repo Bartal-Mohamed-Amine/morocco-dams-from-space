@@ -8,7 +8,7 @@ from .places import DAMS
 from .volumes import weekly
 
 
-def picture(rings, side=170):
+def picture(rings, side=260):
     """A small image of the lake. Each pixel holds the lake size, in 1/250 of the largest, at which it gets wet."""
     rows, columns = np.where(rings > 0)
     rings = rings[rows.min():rows.max() + 1, columns.min():columns.max() + 1]
