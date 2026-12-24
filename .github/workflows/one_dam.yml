@@ -1,0 +1,34 @@
+name: One dam
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GDAL_DISABLE_READDIR_ON_OPEN: EMPTY_DIR
+      GDAL_HTTP_MAX_RETRY: "4"
+      GDAL_HTTP_RETRY_DELAY: "2"
+      CPL_VSIL_CURL_ALLOWED_EXTENSIONS: .tif
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python one_dam.py
+      - name: Keep the results on their own branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan results-only && git rm -rfq --cached . && git add -f results
+          git commit -qm "Results of ${GITHUB_SHA::7}" && git push -f origin results-only:results
