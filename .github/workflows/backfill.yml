@@ -1,0 +1,54 @@
+name: Backfill
+
+# Ten years of images for ten lakes. Heavy, so it runs only when the way of measuring changes.
+on:
+  push:
+    branches: [main]
+    paths: [backfill.py, dams/scenes.py, dams/water.py, dams/places.py, .github/workflows/backfill.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        dam: [al_wahda, al_massira, bin_el_ouidane, idriss_ier, sidi_mohammed_ben_abdellah, oued_el_makhazine, ahmed_el_hansali, dar_khrofa, mansour_eddahbi, hassan_ii]
+    env:
+      GDAL_DISABLE_READDIR_ON_OPEN: EMPTY_DIR
+      GDAL_HTTP_MAX_RETRY: "4"
+      GDAL_HTTP_RETRY_DELAY: "2"
+      GDAL_CACHEMAX: "512"
+      CPL_VSIL_CURL_ALLOWED_EXTENSIONS: .tif
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python backfill.py ${{ matrix.dam }} 2017-01-01
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.dam }}
+          path: results
+
+  publish:
+    needs: measure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: results
+          merge-multiple: true
+      - name: Keep the results on their own branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan results-only && git rm -rfq --cached . && git add -f results
+          git commit -qm "Results of ${GITHUB_SHA::7}" && git push -f origin results-only:results
