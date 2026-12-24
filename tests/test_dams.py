@@ -71,6 +71,12 @@ def test_images_that_make_no_sense_are_refused(bathtub):
     assert fill(rank, noise, nothing, where) is None
 
 
+def test_a_lake_that_looks_empty_is_refused(bathtub):
+    far, where, rank = bathtub
+    dry = np.zeros((200, 200), bool)
+    assert fill(rank, dry, dry, where) is None
+
+
 def test_ponds_are_not_the_lake():
     mask = np.zeros((50, 50), bool)
     mask[5:25, 5:25] = mask[40:43, 40:43] = True

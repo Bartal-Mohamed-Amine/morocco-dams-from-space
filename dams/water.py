@@ -35,14 +35,18 @@ def order(masks, hidden, where):
     return np.divide(wet, visible, out=np.zeros(where.shape), where=visible > 0)
 
 
-def fill(rank, mask, hidden, where, least_visible=0.3, least_agreement=0.9):
+def fill(rank, mask, hidden, where, least_visible=0.3, least_agreement=0.9, least_bottom=0.8):
     """Lake area in km2, even when clouds or glare hide a part of it.
 
     Tries every water level and keeps the one that agrees best with the pixels in view.
-    Returns None when too little is visible, or when no level explains the image.
+    Returns None when too little is visible, when no level explains the image, or when
+    the bottom of the lake, wet in 9 images out of 10, looks dry: the water was misread.
     """
     view = where & ~hidden
     if view.sum() < least_visible * where.sum():
+        return None
+    bottom = view & (rank >= .9)
+    if bottom.any() and mask[bottom].mean() < least_bottom:
         return None
     ranks, wet = rank[view], mask[view]
     from_low = np.argsort(-ranks, kind='stable')
