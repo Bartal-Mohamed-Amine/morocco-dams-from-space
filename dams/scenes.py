@@ -17,7 +17,7 @@ from .places import Dam
 
 SEARCH = 'https://earth-search.aws.element84.com/v1/search'
 PIXEL = 20  # metres
-CLOUDY = (0, 1, 3, 8, 9, 10)  # no data, defective, shadow, cloud, cirrus
+CLOUDY = (0, 1, 3, 8, 9, 10, 11)  # no data, defective, shadow, cloud, cirrus, and snow, which looks like water
 
 
 def search(dam: Dam, start, end, max_cloud=70):
@@ -50,9 +50,7 @@ def ask(url, body, tries=5):
 def slim(item):
     """Keep what is needed to read an image, out of a very long description."""
     properties, assets = item['properties'], item['assets']
-    # Since 2022, ESA adds 1000 to every value. Some copies already removed it.
-    shifted = float(properties.get('s2:processing_baseline', 0)) >= 4 and not properties.get('earthsearch:boa_offset_applied', False)
-    return {'id': item['id'], 'day': properties['datetime'][:10], 'shift': 1000 if shifted else 0,
+    return {'id': item['id'], 'day': properties['datetime'][:10],
             **{band: assets[band]['href'] for band in ('green', 'swir16', 'scl')}}
 
 
@@ -74,6 +72,16 @@ def window(href, box, resampling):
         return result
 
 
+def shift(infrared):
+    """Since 2022, ESA adds 1000 to every value, and some copies already removed it.
+
+    The description of an image is sometimes wrong about this (February 2025), which made
+    full lakes look empty. The image itself does not lie: deep water is almost black, so
+    if even the darkest pixels are near 1000, the 1000 is still there.
+    """
+    return 1000 if infrared.size and np.percentile(infrared, .1) >= 900 else 0
+
+
 def read(items, dam: Dam):
     """Green and shortwave infrared light on one day, and what could not be seen.
 
@@ -84,7 +92,8 @@ def read(items, dam: Dam):
         green = window(item['green'], dam.box, Resampling.average)
         infrared = window(item['swir16'], dam.box, Resampling.nearest)
         hidden = np.isin(window(item['scl'], dam.box, Resampling.nearest), CLOUDY) | (green == 0)
-        layers = np.clip(green - item['shift'], 1, None), np.clip(infrared - item['shift'], 1, None), hidden
+        extra = shift(infrared[green > 0])
+        layers = np.clip(green - extra, 1, None), np.clip(infrared - extra, 1, None), hidden
         if together is None:
             together = layers
         else:
