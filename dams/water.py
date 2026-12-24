@@ -36,14 +36,17 @@ class Looks:
             yield day, *(np.unpackbits(m, count=size).reshape(self.shape).astype(bool) for m in masks)
 
 
-def basin(looks, most_hidden=0.05, least_share=0.005):
+def basin(looks, most_hidden=0.05, least_share=0.005, often=0.2):
     """Everywhere the lake has been, in several clear images so that one error is not enough."""
     count, clear = np.zeros(looks.shape, int), 0
     for _, wet, hidden in looks:
         if hidden.mean() < most_hidden:
             count += wet
             clear += 1
-    return largest(count >= max(2, least_share * clear))
+    ever, _ = ndimage.label(count >= max(2, least_share * clear), structure=np.ones((3, 3)))
+    # The lake is where water is usual. A mountain shadow can be larger, but it comes and goes.
+    heart = largest(count >= often * clear)
+    return np.isin(ever, np.unique(ever[heart & (ever > 0)]))
 
 
 def order(looks, where, days=None):
@@ -59,7 +62,7 @@ def order(looks, where, days=None):
     return np.divide(wets, visible, out=np.zeros(looks.shape), where=visible > 0)
 
 
-def steady(days, areas, around=9, most_days=90, drop=0.6, jump=1.6):
+def steady(days, areas, around=9, most_days=90, drop=0.6, jump=1.6, both_sides=False):
     """Which areas are believable, given the ones before and after.
 
     Muddy water or glare can make a full lake look empty for a few images. A lake that
@@ -73,7 +76,7 @@ def steady(days, areas, around=9, most_days=90, drop=0.6, jump=1.6):
     for i in range(len(days)):
         sides = [areas[(gaps[i] < 0) & (gaps[i] >= -most_days)][-around:], areas[(gaps[i] > 0) & (gaps[i] <= most_days)][:around]]
         usual = [np.median(side) for side in sides if len(side) >= 3]
-        if usual:
+        if len(usual) > both_sides:
             keep[i] = areas[i] >= drop * min(usual) and (len(usual) < 2 or areas[i] <= jump * max(usual))
     return keep
 
@@ -89,8 +92,11 @@ def survey(looks):
 
 
 def believable(areas):
+    """First drop the runs of absurd areas, then the smaller spikes that they were hiding."""
     areas = {day: area for day, area in areas.items() if area is not None}
-    return {day: areas[day] for day, ok in zip(areas, steady(list(areas), list(areas.values()))) if ok}
+    for rule in ({}, {'around': 5, 'drop': .85, 'jump': 1.15, 'both_sides': True}):
+        areas = {day: areas[day] for day, ok in zip(areas, steady(list(areas), list(areas.values()), **rule)) if ok}
+    return areas
 
 
 def fill(rank, mask, hidden, where, least_visible=0.3, least_agreement=0.9):
@@ -128,13 +134,16 @@ class Curve:
         return np.exp(self.log_a) * np.asarray(areas, float) ** self.b
 
 
-def match(days, areas, official, most_days=3):
-    """Pair each official volume with the nearest image, at most `most_days` away."""
+def match(days, areas, official, most_days=3, most_gap=12):
+    """Give each official volume the area of its day: between two images, or from one very close."""
     pairs = []
     for day, volume in official:
-        gaps = np.abs((days - day) / np.timedelta64(1, 'D'))
-        if len(gaps) and gaps.min() <= most_days:
-            pairs.append((day, areas[int(gaps.argmin())], volume))
+        gaps = (days - day) / np.timedelta64(1, 'D')
+        before, after = gaps[gaps <= 0], gaps[gaps >= 0]
+        if len(before) and len(after) and after[0] - before[-1] <= most_gap:
+            pairs.append((day, float(np.interp(0, gaps, areas)), volume))
+        elif len(gaps) and np.abs(gaps).min() <= most_days:
+            pairs.append((day, float(areas[int(np.abs(gaps).argmin())]), volume))
     return pairs
 
 
