@@ -1,7 +1,12 @@
 numpy>=2.0
-pandas>=2.2
+pandas>=2.2,<4
 scipy>=1.14
 rasterio>=1.4
 requests>=2.32
 matplotlib>=3.9
+lightgbm>=4.5
+scikit-learn>=1.5
+pyspark==4.0.1
+pyarrow>=17
+dagster==1.13.35
 pytest>=8
